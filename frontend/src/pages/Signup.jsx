@@ -1,84 +1,76 @@
 import { useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 export default function Signup() {
+  const navigate = useNavigate();
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
+  const [role, setRole] = useState("passenger"); // default role
 
-  const handleSignup = async (e) => {
-    e.preventDefault();
-
+  const handleSignup = async () => {
     try {
       const res = await axios.post("http://localhost:5000/api/auth/register", {
         name,
         email,
         password,
+        role
       });
 
-      setMessage("Account created successfully!");
-
-      // Redirect to login page after signup
-      setTimeout(() => {
-        window.location.href = "/login";
-      }, 1500);
+      alert("Signup successful!");
+      navigate("/login");
 
     } catch (err) {
-      setMessage("Signup failed. Email may already exist.");
+      alert(err.response?.data?.error || "Signup failed");
     }
   };
 
   return (
-    <div className="min-h-screen bg-secondary flex justify-center items-center px-6">
-      <div className="bg-black/40 backdrop-blur-xl p-10 rounded-2xl shadow-xl w-full max-w-md border border-primary/30">
+    <div className="pt-32 max-w-md mx-auto text-white">
+      <h1 className="text-4xl font-bold text-accent mb-8 text-center">
+        Create Your Account
+      </h1>
 
-        {/* Title */}
-        <h1 className="text-4xl font-bold text-center text-accent mb-6">
-          Create an Account
-        </h1>
+      <div className="bg-dark p-6 rounded-2xl border border-primary/30">
 
-        {/* Form */}
-        <form onSubmit={handleSignup} className="space-y-5">
+        <input
+          type="text"
+          placeholder="Full Name"
+          className="w-full p-3 rounded mb-4 bg-black/40 border border-primary/20"
+          onChange={(e) => setName(e.target.value)}
+        />
 
-          <input
-            type="text"
-            placeholder="Full Name"
-            className="w-full bg-dark border border-primary/30 text-white px-4 py-3 rounded-xl focus:outline-none focus:border-primary"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
+        <input
+          type="email"
+          placeholder="Email"
+          className="w-full p-3 rounded mb-4 bg-black/40 border border-primary/20"
+          onChange={(e) => setEmail(e.target.value)}
+        />
 
-          <input
-            type="email"
-            placeholder="Email"
-            className="w-full bg-dark border border-primary/30 text-white px-4 py-3 rounded-xl focus:outline-none focus:border-primary"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
+        <input
+          type="password"
+          placeholder="Password"
+          className="w-full p-3 rounded mb-4 bg-black/40 border border-primary/20"
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
-          <input
-            type="password"
-            placeholder="Password"
-            className="w-full bg-dark border border-primary/30 text-white px-4 py-3 rounded-xl focus:outline-none focus:border-primary"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
+        {/* ROLE DROPDOWN */}
+        <select
+          className="w-full p-3 rounded mb-6 bg-black/40 border border-primary/20 text-white"
+          onChange={(e) => setRole(e.target.value)}
+        >
+          <option value="passenger">Passenger</option>
+          <option value="driver">Driver</option>
+        </select>
 
-          <button className="w-full btn-primary">Create Account</button>
-        </form>
-
-        {message && (
-          <p className="text-center text-purple-300 mt-4">{message}</p>
-        )}
-
-        {/* Login Link */}
-        <p className="text-gray-400 text-center mt-6">
-          Already have an account?{" "}
-          <a href="/login" className="text-accent hover:underline">
-            Login here
-          </a>
-        </p>
+        <button
+          onClick={handleSignup}
+          className="w-full bg-primary py-3 rounded font-semibold hover:bg-purple-700 transition"
+        >
+          Sign Up
+        </button>
       </div>
     </div>
   );

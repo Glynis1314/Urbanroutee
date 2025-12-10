@@ -16,12 +16,20 @@ export default function Login() {
       });
 
       setMessage("Login successful!");
-      localStorage.setItem("token", res.data.token);
 
-      // redirect later (after dashboard is created)
-      window.location.href = "/dashboard";
+      // Save token + role
+      localStorage.setItem("token", res.data.token);
+      localStorage.setItem("role", res.data.role);
+
+      // Redirect based on role
+      if (res.data.role === "driver") {
+        window.location.href = "/driver-dashboard";
+      } else {
+        window.location.href = "/passenger-dashboard";
+      }
+
     } catch (err) {
-      setMessage("Invalid credentials. Try again.");
+      setMessage(err.response?.data?.error || "Invalid credentials. Try again.");
     }
   };
 
@@ -43,6 +51,7 @@ export default function Login() {
             className="w-full bg-dark border border-primary/30 text-white px-4 py-3 rounded-xl focus:outline-none focus:border-primary"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            required
           />
 
           <input
@@ -51,9 +60,12 @@ export default function Login() {
             className="w-full bg-dark border border-primary/30 text-white px-4 py-3 rounded-xl focus:outline-none focus:border-primary"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            required
           />
 
-          <button className="w-full btn-primary">Login</button>
+          <button type="submit" className="w-full btn-primary">
+            Login
+          </button>
 
         </form>
 
