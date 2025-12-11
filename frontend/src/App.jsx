@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 
 import Home from "./pages/Home";
+import About from "./pages/About";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 
@@ -14,7 +15,10 @@ import Matches from "./pages/Matches";
 import CreateBus from "./pages/CreateBus";
 import DriverPassengers from "./pages/DriverPassengers";
 
-import BusSchedules from "./pages/BusSchedules"; // 🔥 MUST EXIST
+import BusSchedules from "./pages/BusSchedules";
+import ForgotPassword from "./pages/ForgotPassword";
+import VerifyOTP from "./pages/VerifyOTP";
+import ResetPassword from "./pages/ResetPassword";
 
 import { DriverOnly, PassengerOnly } from "./components/ProtectedRoute";
 
@@ -27,10 +31,14 @@ export default function App() {
 
         {/* PUBLIC ROUTES */}
         <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/verify-otp" element={<VerifyOTP />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
 
-        {/* PASSENGER DASHBOARD */}
+        {/* ---------------- PASSENGER ROUTES ---------------- */}
         <Route
           path="/passenger-dashboard"
           element={
@@ -40,7 +48,6 @@ export default function App() {
           }
         />
 
-        {/* CARPOOL REQUEST PAGE */}
         <Route
           path="/request-carpool"
           element={
@@ -50,17 +57,6 @@ export default function App() {
           }
         />
 
-        {/* BUS SCHEDULES PAGE */}
-        <Route
-          path="/schedules"
-          element={
-            <PassengerOnly>
-              <BusSchedules />
-            </PassengerOnly>
-          }
-        />
-
-        {/* CARPOOL MATCHES PAGE */}
         <Route
           path="/matches"
           element={
@@ -70,7 +66,16 @@ export default function App() {
           }
         />
 
-        {/* DRIVER DASHBOARD */}
+        <Route
+          path="/schedules"
+          element={
+            <PassengerOnly>
+              <BusSchedules />
+            </PassengerOnly>
+          }
+        />
+
+        {/* ---------------- DRIVER ROUTES ---------------- */}
         <Route
           path="/driver-dashboard"
           element={
@@ -89,6 +94,16 @@ export default function App() {
           }
         />
 
+        {/* Driver creates carpool */}
+        <Route
+          path="/create-carpool"
+          element={
+            <DriverOnly>
+              <Carpool />
+            </DriverOnly>
+          }
+        />
+
         <Route
           path="/driver-passengers"
           element={
@@ -98,8 +113,11 @@ export default function App() {
           }
         />
 
+        {/* ❌ Removed the broken fallback route:
+            <Route path="/carpool" element={<Carpool />} />
+        */}
+
       </Routes>
     </div>
   );
 }
-

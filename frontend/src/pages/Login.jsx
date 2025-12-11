@@ -17,7 +17,7 @@ export default function Login() {
 
       setMessage("Login successful!");
 
-      // Save token + role
+      // Save token + role to localStorage
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("role", res.data.role);
 
@@ -45,6 +45,7 @@ export default function Login() {
         {/* Form */}
         <form onSubmit={handleLogin} className="space-y-5">
 
+          {/* Email */}
           <input
             type="email"
             placeholder="Email"
@@ -54,6 +55,7 @@ export default function Login() {
             required
           />
 
+          {/* Password */}
           <input
             type="password"
             placeholder="Password"
@@ -63,17 +65,25 @@ export default function Login() {
             required
           />
 
+          {/* Submit Button */}
           <button type="submit" className="w-full btn-primary">
             Login
           </button>
-
         </form>
 
+        {/* ⭐ Forgot Password Link */}
+        <p className="text-center mt-3">
+          <a href="/forgot-password" className="text-accent hover:underline">
+            Forgot Password?
+          </a>
+        </p>
+
+        {/* Message */}
         {message && (
           <p className="text-center text-purple-300 mt-4">{message}</p>
         )}
 
-        {/* Signup link */}
+        {/* Signup Link */}
         <p className="text-gray-400 text-center mt-6">
           Don't have an account?{" "}
           <a href="/signup" className="text-accent hover:underline">

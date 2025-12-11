@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function DriverDashboard() {
   const [user, setUser] = useState(null);
@@ -29,34 +30,32 @@ export default function DriverDashboard() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-        {/* Create Bus Schedule */}
-        <a
-          href="/create-bus"
+        {/* ---------------- CREATE BUS SCHEDULE ---------------- */}
+        <Link
+          to="/create-bus"
           className="bg-primary/20 border border-primary px-6 py-8 rounded-xl hover:bg-primary/40 transition"
         >
           <h2 className="text-2xl font-semibold mb-2">Create Bus Schedule</h2>
-          <p>Add a new bus route for your institute.</p>
-        </a>
+          <p>Add and manage institute bus routes.</p>
+        </Link>
 
-        {/* Create Carpool Ride (Driver Version) */}
-        <a
-          href="/carpool"
+        {/* ---------------- CREATE CARPOOL RIDE ---------------- */}
+        <Link
+          to="/create-carpool"
           className="bg-primary/20 border border-primary px-6 py-8 rounded-xl hover:bg-primary/40 transition"
         >
-          <h2 className="text-2xl font-semibold mb-2">
-            Create Carpool Ride
-          </h2>
-          <p>Share your car route with passengers.</p>
-        </a>
+          <h2 className="text-2xl font-semibold mb-2">Create Carpool Ride</h2>
+          <p>Share your vehicle route with passengers.</p>
+        </Link>
 
-        {/* Passengers List */}
-        <a
-          href="/driver-passengers"
+        {/* ---------------- PASSENGERS LIST ---------------- */}
+        <Link
+          to="/driver-passengers"
           className="bg-primary/20 border border-primary px-6 py-8 rounded-xl hover:bg-primary/40 transition"
         >
           <h2 className="text-2xl font-semibold mb-2">Passengers</h2>
-          <p>View passengers assigned to your buses or carpools.</p>
-        </a>
+          <p>View all passengers assigned to your buses or carpools.</p>
+        </Link>
 
       </div>
     </div>
